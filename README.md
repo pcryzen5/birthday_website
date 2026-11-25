@@ -1,8 +1,25 @@
-# 🎂 Comic Scrapbook Birthday Website (Enhanced Scroll & Flanking Streams Edition)
+# 🎂 Comic Scrapbook Birthday Website (Tech Companion Mascot Edition)
 
 A responsive, single-page birthday scrapbook website inspired by a warm, nostalgic comic-scrapbook aesthetic on a soft sky-blue background (`#CFE3F5`).
 
-Snoopy is completely replaced with **Bobi the Cozy Capybara** — an original mascot with custom inline SVGs featuring a mini party hat, heart balloons, party horn, and waving celebration animations.
+Snoopy is completely replaced with your custom companion character: **The Coding Robot Companion** — featuring glowing lime/cyan headphones, waving hand, holographic laptop, and the signature peacock feather infinity emblem!
+
+---
+
+## 🤖 Mascot Integration Across the Website
+
+1. **Top Scroll Progress Ribbon**:
+   - The cute companion's avatar runs along the stitched ribbon at the top of the screen as you scroll.
+2. **Hero Opening Card**:
+   - Featured in the header badge waving happily with neon code brackets.
+3. **Personal Letter Card**:
+   - Pinned as a sticker badge in the corner of the letter paper.
+4. **Date Highlight Card**:
+   - Featured with an interactive `Tech Edition </>` date badge.
+5. **Celebration & Cake Card**:
+   - Celebrating beside the multi-tier birthday cake with a `<Happy Birthday />` speech bubble!
+6. **Secret Note**:
+   - P.S. note signed by your loyal tech companion.
 
 ---
 
@@ -23,35 +40,28 @@ As you scroll through the scrapbook on desktop or wide screens, **8 additional f
 
 - **Bouncy Spring Entrances:** Left photos slide in from `translateX(-80px)` and right photos slide in from `translateX(80px)` with gentle paper tilts (`-4.5deg` to `+5deg`).
 - **Interactive Parallax Float:** As you scroll, the flanking photos gently drift at independent depths, mimicking photos pinned to a real craft board.
-- **Click-to-Upload On ANY Frame:** Just like the central photos, you can click or drag & drop real photos onto **any** of the 8 side Polaroids to preview your favorite memories immediately without code!
+- **Click-to-Upload On ANY Frame:** Click or drag & drop real photos onto **any** of the 8 side Polaroids to preview your favorite memories immediately without code!
 - **Mobile Friendly:** On screens narrower than 1080px, the side streams tuck away smoothly so mobile devices keep the clean, focused vertical zine column without any awkward horizontal scrollbars.
 
 ---
 
 ## ✨ Dynamic Scroll Animations & Tactile Effects
 
-1. **Top Scrapbook Ribbon & Animated Capybara Runner**:
-   - A stitched vintage ribbon runs across the very top of your screen.
-   - As you scroll down, a mini Bobi mascot runs across the ribbon, tracking your progress and updating milestone badges (`Start ✨` ➔ `Letter 💌` ➔ `July 19 🗓️` ➔ `Top 10 ⭐` ➔ `Photos 📸` ➔ `Cake! 🎂`).
-
+1. **Top Scrapbook Ribbon & Animated Mascot Runner**:
+   - Stitched vintage ribbon running across the top of your screen with milestone progress tags.
 2. **Tactile Scrapbook Paper Entrance (Spring Landing)**:
-   - Each scrapbook card glides in with a natural slight paper tilt (`-1.5deg` to `+3.5deg`) using organic spring curves (`cubic-bezier(0.18, 0.89, 0.32, 1.25)`).
-
+   - Each scrapbook card glides in with a natural slight paper tilt (`-1.5deg` to `+3.5deg`) using organic spring curves.
 3. **Washi Tape Snap-Down Animation**:
-   - Corner and header washi tape strips animate from elevated angles and snap firmly down into place as each section enters the screen.
-
+   - Corner and header washi tape strips animate from elevated angles and snap firmly down into place.
 4. **Rubber Stamp Slam**:
-   - The postal airmail stamp in the Personal Letter card features a slam-down rubber bounce with ink imprint physics.
-
+   - The postal airmail stamp features a slam-down rubber bounce with ink imprint physics.
 5. **Polaroid Pin Drop**:
-   - The pushpin on the hero photo frame drops down from above and settles with a realistic pin bounce.
-
+   - The pushpin on the hero photo frame drops down with a realistic pin bounce.
 6. **Staggered Cascading Reveals**:
-   - **Top 10 Reasons List:** As you scroll to Section 4, each of the 10 reason rows glides in one-by-one from the left with sequenced delays.
-   - **Photo Vault Grid:** The 4 central Polaroid snapshots peel and flutter into position sequentially.
-
+   - **Top 10 Reasons List:** Each of the 10 reason rows glides in one-by-one from the left with sequenced delays.
+   - **Photo Vault Grid:** Central Polaroid snapshots peel and flutter into position sequentially.
 7. **Celebration Pop-Up & Interactive Candle**:
-   - When scrolling to the closing card, the multi-tier birthday cake pops up, the candle flame flickers, and Bobi waves cheerfully in celebration! Tap the cake to blow out the candle flame and trigger a confetti blast!
+   - Tap the cake to blow out the candle flame, see smoke wisps, and trigger a celebratory confetti blast!
 
 ---
 
@@ -66,28 +76,9 @@ As you scroll through the scrapbook on desktop or wide screens, **8 additional f
 | **Highlight Pop** | `#E05A47` | Soft blush red for small heart badges, dates, and cake strawberries |
 | **Ink & Text** | `#2B2825` & `#4A4641` | Soft charcoal ink with high contrast for comfortable reading |
 
-### Typography
-- **Headings & Dates:** *Patrick Hand* & *Caveat* (expressive, friendly handwritten comic style)
-- **Body Text:** *Quicksand* (clean, legible, rounded modern sans-serif)
-- **Captions & Stamps:** *Courier Prime* (nostalgic vintage typewriter aesthetic)
-
 ---
 
 ## 🛠️ How to Customize
 
-### Option A: Use the Built-in Quick Customizer
-1. Open `index.html` in any web browser.
-2. Click the **"Customize Guide"** button in the top right floating bar.
-3. Type the birthday person's name, birth month, day, year, and sender signature.
-4. Click **"Apply Changes Instantly"** to see the entire page update live with confetti!
-
-### Option B: Upload Real Photos Instantly (No Coding Required!)
-- **Click ANY photo frame** on the page (Hero photo, Reason 01–10 slots, Gallery Polaroids, or any of the 8 Left & Right Flanking Polaroids).
-- Select any JPG, PNG, or WebP photo from your computer or drag and drop onto the frame.
-- It will preview immediately fitted into the scrapbook frame!
-
-### Option C: Edit Directly in HTML / CSS
-- Open `index.html` in your text editor.
-- Search for `data-custom="recipient-name"` to replace `ALEX`.
-- In Section 2 (`<div class="letter-text-content">`), edit the three paragraphs to your own personal birthday message.
-- Search for `side-caption` to customize the titles on the side polaroids.
+- **Live Customizer:** Click **"Customize Guide"** in the top right to change the name, birth date, and signature live on the screen.
+- **Upload Real Photos:** Click directly on **any** photo frame or Polaroid on the page to pick an image from your computer.
