@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! — Comic Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Scrapbook Ribbon with Animated Capybara Scroll Runner -->
+  <div class="scroll-tracker-ribbon" aria-hidden="true">
+    <div class="tracker-stitch-line"></div>
+    <div class="tracker-progress-fill" id="scrollProgressFill">
+      <div class="tracker-mascot-head" id="trackerMascotHead" title="Bobi following your scrapbook journey!">
+        <span class="mascot-avatar">🐾</span>
+        <span class="mascot-speech" id="trackerSpeech">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Scrapbook Decorative Background Elements with Parallax Depth -->
+  <div class="scrapbook-ambient-bg" aria-hidden="true">
+    <div class="ambient-doodle doodle-star s1" data-speed="0.2">✦</div>
+    <div class="ambient-doodle doodle-star s2" data-speed="-0.15">★</div>
+    <div class="ambient-doodle doodle-star s3" data-speed="0.25">✦</div>
+    <div class="ambient-doodle doodle-star s4" data-speed="-0.2">★</div>
+    <div class="ambient-doodle doodle-flower f1" data-speed="0.18">✿</div>
+    <div class="ambient-doodle doodle-flower f2" data-speed="-0.22">✿</div>
+    <div class="ambient-doodle doodle-confetti c1" data-speed="0.3"></div>
+    <div class="ambient-doodle doodle-confetti c2" data-speed="-0.25"></div>
+    <div class="ambient-doodle doodle-confetti c3" data-speed="0.2"></div>
+  </div>
+
+  <!-- Top Floating Toolbar for Easy Customization & Audio/Confetti -->
+  <aside class="floating-controls" aria-label="Scrapbook Controls">
+    <button id="confettiPopperBtn" class="pill-btn" title="Shower celebratory confetti">
+      <span class="btn-icon">🎉</span>
+      <span class="btn-text">Toss Confetti!</span>
+    </button>
+    <button id="quickEditBtn" class="pill-btn outline" title="Quick edit mode to swap names & photos">
+      <span class="btn-icon">✏️</span>
+      <span class="btn-text">Customize Guide</span>
+    </button>
+  </aside>
+
+  <!-- =========================================================================
+       SCRAPBOOK STAGE (Flanked by Left & Right Floating Scroll Photo Streams)
+       ========================================================================= -->
+  <div class="scrapbook-stage">
+
+    <!-- ==========================================
+         LEFT FLANKING PHOTO STREAM (Reveals on scroll)
+         ========================================== -->
+    <aside class="side-photos-stream side-left" aria-label="Left Side Scrapbook Memories">
+      <!-- Side Photo L1 (Near Hero) -->
+      <figure class="side-polaroid side-reveal-left side-pos-1" data-photo-id="side-left-1" style="--side-tilt: -4deg; --parallax-speed: 0.08;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-yellow" aria-hidden="true"></div>
+        <div class="side-pin-badge" aria-hidden="true">📌</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🚗</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Road Trip Photo">
+        </div>
+        <figcaption class="side-caption">Road trip laughs 🚗</figcaption>
+      </figure>
+
+      <!-- Side Photo L2 (Near Date Section) -->
+      <figure class="side-polaroid side-reveal-left side-pos-2" data-photo-id="side-left-2" style="--side-tilt: 3.5deg; --parallax-speed: -0.06;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-blue" aria-hidden="true"></div>
+        <div class="side-sticker-badge" aria-hidden="true">☕</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🥐</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Coffee Shop Photo">
+        </div>
+        <figcaption class="side-caption">Cozy coffee stop ☕</figcaption>
+      </figure>
+
+      <!-- Side Photo L3 (Near Reasons List) -->
+      <figure class="side-polaroid side-reveal-left side-pos-3" data-photo-id="side-left-3" style="--side-tilt: -3.2deg; --parallax-speed: 0.07;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-pink" aria-hidden="true"></div>
+        <div class="side-pin-badge" aria-hidden="true">📍</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🏖️</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Beach Day Photo">
+        </div>
+        <figcaption class="side-caption">Beach sunset picnic 🏖️</figcaption>
+      </figure>
+
+      <!-- Side Photo L4 (Near Gallery & Celebration) -->
+      <figure class="side-polaroid side-reveal-left side-pos-4" data-photo-id="side-left-4" style="--side-tilt: 4.5deg; --parallax-speed: -0.05;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-yellow" aria-hidden="true"></div>
+        <div class="side-sticker-badge" aria-hidden="true">✨</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🌅</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Golden Hour Photo">
+        </div>
+        <figcaption class="side-caption">Golden hour glow 🌅</figcaption>
+      </figure>
+    </aside>
+
+
+    <!-- ==========================================
+         CENTER SCRAPBOOK CONTAINER (~480px–640px vertical column)
+         ========================================== -->
+    <main class="scrapbook-container">
+
+      <!-- ==========================================
+           SECTION 1: HERO / OPENING CARD
+           ========================================== -->
+      <section class="scrapbook-card hero-card reveal-item" id="heroSection" style="--idle-tilt: 0deg; --entry-tilt: 2deg;">
+        <!-- Washi Tape Accent at Top Center -->
+        <div class="washi-tape tape-yellow tape-top-center tape-anim" aria-hidden="true"></div>
+
+        <!-- Top Header Badge / Banner -->
+        <header class="hero-badge-wrap">
+          <div class="hero-comic-banner">
+            <span class="comic-sparkle left">✧</span>
+            <h1 class="hero-title">HAPPY BIRTHDAY <span class="highlight-name" data-custom="recipient-name">ALEX</span>!</h1>
+            <span class="comic-sparkle right">✧</span>
+          </div>
+          <p class="hero-subtitle">★ CELEBRATING THE MOST SPECIAL DAY OF THE YEAR ★</p>
+        </header>
+
+        <!-- Bobi the Capybara: Mascot Header Illustration -->
+        <div class="mascot-badge-row">
+          <div class="mascot-frame mascot-bounce-anim" title="Meet Bobi the Cozy Capybara — your birthday companion!">
+            <svg class="mascot-svg" viewBox="0 0 120 120" role="img" aria-label="Bobi the Capybara with a party hat and a heart balloon">
+              <!-- Balloon String & Heart Balloon -->
+              <path d="M 88,48 Q 95,68 85,82" stroke="#8FA8C8" stroke-width="2" fill="none" stroke-dasharray="3 2" />
+              <g transform="translate(86, 20) scale(0.9)">
+                <path d="M 12,28 C 4,18 -4,6 4,-4 C 11,-12 20,-4 20,-4 C 20,-4 29,-12 36,-4 C 44,6 36,18 28,28 L 20,36 Z" fill="#E05A47" />
+                <ellipse cx="14" cy="5" rx="3" ry="6" fill="#FFA596" opacity="0.6" transform="rotate(-25, 14, 5)" />
+              </g>
+              <!-- Capybara Body -->
+              <ellipse cx="55" cy="78" rx="34" ry="26" fill="#C69363" stroke="#2B2825" stroke-width="3" />
+              <ellipse cx="55" cy="84" rx="22" ry="16" fill="#DFB78E" />
+              <!-- Capybara Head -->
+              <rect x="25" y="42" width="46" height="36" rx="18" fill="#C69363" stroke="#2B2825" stroke-width="3" />
+              <!-- Capybara Snout -->
+              <rect x="20" y="52" width="30" height="24" rx="10" fill="#B58153" stroke="#2B2825" stroke-width="2.5" />
+              <!-- Nostrils -->
+              <ellipse cx="26" cy="62" rx="2" ry="3" fill="#2B2825" />
+              <ellipse cx="33" cy="62" rx="2" ry="3" fill="#2B2825" />
+              <path d="M 27,67 Q 30,70 33,67" stroke="#2B2825" stroke-width="2" fill="none" stroke-linecap="round" />
+              <!-- Eyes (Happy arch) -->
+              <path d="M 46,55 Q 50,50 54,55" stroke="#2B2825" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- Blush -->
+              <ellipse cx="52" cy="64" rx="5" ry="3" fill="#FFA596" opacity="0.8" />
+              <!-- Ears -->
+              <ellipse cx="64" cy="42" rx="6" ry="8" fill="#8C5C34" stroke="#2B2825" stroke-width="2.5" transform="rotate(15 64 42)" />
+              <ellipse cx="64" cy="42" rx="3" ry="5" fill="#FFA596" transform="rotate(15 64 42)" />
+              <!-- Paws -->
+              <ellipse cx="40" cy="98" rx="8" ry="6" fill="#8C5C34" stroke="#2B2825" stroke-width="2.5" />
+              <ellipse cx="65" cy="98" rx="8" ry="6" fill="#8C5C34" stroke="#2B2825" stroke-width="2.5" />
+              <!-- Party Hat on Capybara -->
+              <polygon points="38,43 49,15 60,43" fill="#FFF6D6" stroke="#2B2825" stroke-width="2.5" />
+              <line x1="41" y1="36" x2="57" y2="36" stroke="#E05A47" stroke-width="2.5" />
+              <line x1="44" y1="27" x2="54" y2="27" stroke="#8FA8C8" stroke-width="2.5" />
+              <circle cx="49" cy="14" r="5" fill="#E05A47" stroke="#2B2825" stroke-width="2" />
+            </svg>
+            <span class="mascot-caption">Bobi wishing you joy!</span>
+          </div>
+        </div>
+
+        <!-- Centered Photo Frame (Instant Polaroid / Scrapbook Frame) -->
+        <figure class="hero-photo-polaroid polaroid-anim">
+          <div class="polaroid-pin pin-anim" aria-hidden="true">📍</div>
+          <div class="photo-placeholder-box hero-photo" data-photo-id="hero-photo">
+            <!-- Default SVG Artwork / Placeholder (User can click to replace) -->
+            <div class="photo-inner-content">
+              <svg class="placeholder-icon" viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="currentColor">
+                <rect x="8" y="16" width="64" height="48" rx="8" stroke="#8FA8C8" stroke-width="3" stroke-dasharray="4 4" fill="#F0F6FC" />
+                <circle cx="28" cy="32" r="7" fill="#FFF6D6" stroke="#8FA8C8" stroke-width="2.5" />
+                <path d="M 12,58 L 30,38 L 48,56 L 56,48 L 70,62" stroke="#8FA8C8" stroke-width="3" fill="none" stroke-linejoin="round" />
+              </svg>
+              <span class="photo-label">★ BIRTHDAY STAR PHOTO ★</span>
+              <span class="photo-sublabel">Click to upload or drop your favorite portrait</span>
+            </div>
+            <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Hero Photo">
+          </div>
+          <figcaption class="polaroid-caption">
+            <span class="caption-handwritten">The brightest smile in the room! ✨</span>
+            <span class="caption-date" data-custom="recipient-date-tag">July 19 edition</span>
+          </figcaption>
+        </figure>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 2: PERSONAL LETTER CARD
+           ========================================== -->
+      <section class="scrapbook-card letter-card reveal-item" id="letterSection" style="--idle-tilt: -1.2deg; --entry-tilt: -3deg;">
+        <!-- Tape Accents in Opposite Corners -->
+        <div class="washi-tape tape-blue tape-top-left tape-anim" aria-hidden="true"></div>
+        <div class="washi-tape tape-pink tape-bottom-right tape-anim" aria-hidden="true"></div>
+
+        <!-- Letter Header with Postage Stamp -->
+        <header class="letter-meta-row">
+          <div class="postage-stamp rubber-stamp-anim">
+            <span class="stamp-rate">AIR MAIL</span>
+            <span class="stamp-icon">💌</span>
+            <span class="stamp-date">SPECIAL DELIV.</span>
+          </div>
+          <div class="letter-badge">OFFICIAL BIRTHDAY DISPATCH</div>
+        </header>
+
+        <div class="letter-body">
+          <h2 class="letter-salutation">Dear <span class="highlight-name" data-custom="recipient-name">Alex</span>,</h2>
+
+          <div class="letter-text-content">
+            <p class="letter-para">
+              Another year around the sun, and the world is undeniably brighter, funnier, and warmer because you are in it! From your contagious laughter that turns even the most ordinary Tuesday into a mini-adventure, to your quiet kindness that makes everyone around you feel cherished — you have this rare gift of making life feel like an exquisite story worth savoring.
+            </p>
+            <p class="letter-para">
+              Looking back over this past year, I am endlessly grateful for all the small, unforgettable moments: the spontaneous late-night conversations, the shared jokes that nobody else understands, and the way you always show up with an open heart. You take on challenges with grace and inspire everyone who has the honor of knowing you.
+            </p>
+            <p class="letter-para">
+              As you blow out your candles this year, I wish you endless adventures, deep peace, creative spark, and every ounce of happiness you give to the world returned to you tenfold. May this new chapter be your most magical yet!
+            </p>
+          </div>
+
+          <footer class="letter-signoff">
+            <p class="signoff-phrase">With all my love & biggest hugs,</p>
+            <p class="signoff-signature" data-custom="sender-name">Always in your corner, Sam ♡</p>
+          </footer>
+        </div>
+
+        <!-- Small Corner Doodle: Bobi with heart sticker -->
+        <div class="letter-corner-doodle doodle-corner-anim" aria-hidden="true">
+          <svg viewBox="0 0 60 60" width="54" height="54">
+            <ellipse cx="30" cy="36" rx="20" ry="16" fill="#C69363" stroke="#2B2825" stroke-width="2" />
+            <rect x="14" y="16" width="28" height="22" rx="10" fill="#C69363" stroke="#2B2825" stroke-width="2" />
+            <ellipse cx="20" cy="22" rx="3" ry="4" fill="#FFA596" />
+            <path d="M 23,24 Q 25,20 27,24" stroke="#2B2825" stroke-width="2" fill="none" />
+            <path d="M 40,32 C 34,22 28,34 38,42 C 48,34 42,22 36,32 Z" fill="#E05A47" stroke="#2B2825" stroke-width="1.5" />
+          </svg>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 3: DATE HIGHLIGHT CARD
+           ========================================== -->
+      <section class="scrapbook-card date-card reveal-item" id="dateSection" style="--idle-tilt: 1.5deg; --entry-tilt: 3.5deg;">
+        <!-- Washi tape at top -->
+        <div class="washi-tape tape-yellow tape-top-right tape-anim" aria-hidden="true"></div>
+
+        <header class="section-badge-header">
+          <span class="badge-tag">SAVE THE DATE</span>
+          <h3 class="section-title-sm">A Day Worth Remembering</h3>
+        </header>
+
+        <!-- Mini Vintage Calendar / Stamp Design -->
+        <div class="calendar-stamp-wrapper">
+          <div class="calendar-sheet calendar-drop-anim">
+            <div class="calendar-header-strip">
+              <span class="cal-binder-ring ring-1 ring-anim"></span>
+              <span class="cal-binder-ring ring-2 ring-anim"></span>
+              <span class="cal-month" data-custom="date-month">JULY</span>
+              <span class="cal-year" data-custom="date-year">2026</span>
+            </div>
+            <div class="calendar-day-display">
+              <span class="cal-number" data-custom="date-day">19</span>
+              <span class="cal-day-label">A Golden Day</span>
+            </div>
+            <div class="calendar-footer-strip">
+              <span class="cal-subtext">✦ OFFICIAL CELEBRATION DAY ✦</span>
+            </div>
+          </div>
+
+          <div class="date-side-note">
+            <div class="speech-bubble bubble-pop-anim">
+              <p class="bubble-text">“The universe smiled a little brighter on this exact day.”</p>
+            </div>
+            <!-- Bobi Capybara mini doodle with party blower -->
+            <div class="doodle-mascot-inline">
+              <svg viewBox="0 0 70 50" width="70" height="50">
+                <ellipse cx="32" cy="30" rx="20" ry="14" fill="#C69363" stroke="#2B2825" stroke-width="2" />
+                <rect x="12" y="14" width="24" height="20" rx="9" fill="#C69363" stroke="#2B2825" stroke-width="2" />
+                <!-- Party blower horn -->
+                <path d="M 12,24 L -4,22 Q -8,18 -4,15 L 12,20 Z" fill="#FFF6D6" stroke="#2B2825" stroke-width="1.5" />
+                <circle cx="2" cy="20" r="3" fill="#E05A47" />
+                <!-- Eye -->
+                <path d="M 22,22 Q 24,19 26,22" stroke="#2B2825" stroke-width="2" fill="none" />
+                <ellipse cx="28" cy="25" rx="3" ry="2" fill="#FFA596" />
+              </svg>
+              <span class="stamp-pill">Special Edition</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 4: "REASONS / THINGS I LOVE ABOUT YOU"
+           ========================================== -->
+      <section class="scrapbook-card reasons-card reveal-item" id="reasonsSection" style="--idle-tilt: 0deg; --entry-tilt: -1.5deg;">
+        <div class="washi-tape tape-blue tape-top-center tape-anim" aria-hidden="true"></div>
+
+        <header class="card-headline-group">
+          <span class="notebook-tag">TOP 10 LIST</span>
+          <h2 class="card-main-title">10 Reasons Why You're Incredible</h2>
+          <p class="card-subtitle-note">(Just a few of the thousands of reasons!)</p>
+        </header>
+
+        <ol class="reasons-list">
+          <!-- Item 01 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 1;">
+            <div class="reason-num-badge">01</div>
+            <div class="reason-photo-slot" data-photo-id="reason-1" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">☀️</span>
+                <span class="slot-txt">Photo 01</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 01 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Your Electric Sunshine Energy</h4>
+              <p class="reason-desc">No matter how gloomy or chaotic the day is, your entrance immediately lifts the energy of every room.</p>
+            </div>
+          </li>
+
+          <!-- Item 02 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 2;">
+            <div class="reason-num-badge">02</div>
+            <div class="reason-photo-slot" data-photo-id="reason-2" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">☕</span>
+                <span class="slot-txt">Photo 02</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 02 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Our Cozy Coffee & Tea Rituals</h4>
+              <p class="reason-desc">Those spontaneous pit stops for hot drinks and warm heart-to-hearts that turn minutes into timeless hours.</p>
+            </div>
+          </li>
+
+          <!-- Item 03 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 3;">
+            <div class="reason-num-badge">03</div>
+            <div class="reason-photo-slot" data-photo-id="reason-3" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">😂</span>
+                <span class="slot-txt">Photo 03</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 03 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Laughing Until Our Stomachs Hurt</h4>
+              <p class="reason-desc">Having that unspoken psychic telepathy where just one eye roll sets off uncontrollable belly giggles.</p>
+            </div>
+          </li>
+
+          <!-- Item 04 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 4;">
+            <div class="reason-num-badge">04</div>
+            <div class="reason-photo-slot" data-photo-id="reason-4" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">🎧</span>
+                <span class="slot-txt">Photo 04</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 04 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Your Immaculate Taste in Music & Art</h4>
+              <p class="reason-desc">Every playlist recommendation you give is an instant gold mine. You find poetry in everything you see.</p>
+            </div>
+          </li>
+
+          <!-- Item 05 -->
+          <li class="reason-row highlight-row stagger-item" style="--stagger-index: 5;">
+            <div class="reason-num-badge star-badge">05</div>
+            <div class="reason-photo-slot" data-photo-id="reason-5" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">💖</span>
+                <span class="slot-txt">Photo 05</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 05 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Your Fierce & Caring Loyalty</h4>
+              <p class="reason-desc">You are the person who genuinely listens, stands up for others, and makes people feel completely safe being themselves.</p>
+            </div>
+          </li>
+
+          <!-- Item 06 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 6;">
+            <div class="reason-num-badge">06</div>
+            <div class="reason-photo-slot" data-photo-id="reason-6" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">🧭</span>
+                <span class="slot-txt">Photo 06</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 06 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">The Best Travel & Adventure Partner</h4>
+              <p class="reason-desc">From getting happily lost in winding alleys to finding hidden gems, you turn every trip into a movie scene.</p>
+            </div>
+          </li>
+
+          <!-- Item 07 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 7;">
+            <div class="reason-num-badge">07</div>
+            <div class="reason-photo-slot" data-photo-id="reason-7" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">🍳</span>
+                <span class="slot-txt">Photo 07</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 07 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Your Foodie Enthusiasm</h4>
+              <p class="reason-desc">The genuine delight on your face when taking the first bite of something delicious is pure, unadulterated art.</p>
+            </div>
+          </li>
+
+          <!-- Item 08 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 8;">
+            <div class="reason-num-badge">08</div>
+            <div class="reason-photo-slot" data-photo-id="reason-8" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">🌱</span>
+                <span class="slot-txt">Photo 08</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 08 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">How Resilient & Brave You Are</h4>
+              <p class="reason-desc">When life throws curveballs, you adjust your posture, keep learning, and move forward with dignity and strength.</p>
+            </div>
+          </li>
+
+          <!-- Item 09 -->
+          <li class="reason-row stagger-item" style="--stagger-index: 9;">
+            <div class="reason-num-badge">09</div>
+            <div class="reason-photo-slot" data-photo-id="reason-9" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">🐱</span>
+                <span class="slot-txt">Photo 09</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 09 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Your Soft Spot for All Animals</h4>
+              <p class="reason-desc">Every dog, cat, or neighborhood critter instantly knows you’re their best friend (just like Bobi the capybara!).</p>
+            </div>
+          </li>
+
+          <!-- Item 10 -->
+          <li class="reason-row highlight-row stagger-item" style="--stagger-index: 10;">
+            <div class="reason-num-badge star-badge">10</div>
+            <div class="reason-photo-slot" data-photo-id="reason-10" title="Click to swap photo">
+              <div class="slot-placeholder">
+                <span class="slot-icon">👑</span>
+                <span class="slot-txt">Photo 10</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Reason 10 Photo">
+            </div>
+            <div class="reason-text-box">
+              <h4 class="reason-heading">Simply Being Unapologetically YOU</h4>
+              <p class="reason-desc">There is nobody quite like you in the entire universe. Thank you for being you every single day!</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 5: PHOTO STRIP / SCRAPBOOK GRID
+           ========================================== -->
+      <section class="scrapbook-card gallery-card reveal-item" id="gallerySection" style="--idle-tilt: -1deg; --entry-tilt: 2deg;">
+        <div class="washi-tape tape-yellow tape-top-left tape-anim" aria-hidden="true"></div>
+        <div class="washi-tape tape-pink tape-top-right tape-anim" aria-hidden="true"></div>
+
+        <header class="card-headline-group">
+          <span class="notebook-tag">MEMORY VAULT</span>
+          <h2 class="card-main-title">Captured Moments & Snapshots</h2>
+          <p class="card-subtitle-note">Hover to tilt • Click any photo frame to upload your real memory</p>
+        </header>
+
+        <div class="scrapbook-photo-grid">
+          <!-- Photo Item A -->
+          <figure class="scrapbook-polaroid tilt-left stagger-polaroid" style="--stagger-index: 1;" data-photo-id="gallery-1">
+            <div class="tape-corner" aria-hidden="true"></div>
+            <div class="photo-placeholder-box gallery-thumb">
+              <div class="photo-inner-content">
+                <span class="frame-num">SNAP #01</span>
+                <span class="frame-camera">🌅</span>
+                <span class="photo-hint">Click to Add Photo</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Snapshot 1">
+            </div>
+            <figcaption class="polaroid-caption-sm">Golden hour adventures 🌅</figcaption>
+          </figure>
+
+          <!-- Photo Item B -->
+          <figure class="scrapbook-polaroid tilt-right stagger-polaroid" style="--stagger-index: 2;" data-photo-id="gallery-2">
+            <div class="tape-corner" aria-hidden="true"></div>
+            <div class="photo-placeholder-box gallery-thumb">
+              <div class="photo-inner-content">
+                <span class="frame-num">SNAP #02</span>
+                <span class="frame-camera">🎈</span>
+                <span class="photo-hint">Click to Add Photo</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Snapshot 2">
+            </div>
+            <figcaption class="polaroid-caption-sm">That hilarious day in town 😆</figcaption>
+          </figure>
+
+          <!-- Photo Item C -->
+          <figure class="scrapbook-polaroid tilt-right stagger-polaroid" style="--stagger-index: 3;" data-photo-id="gallery-3">
+            <div class="tape-corner" aria-hidden="true"></div>
+            <div class="photo-placeholder-box gallery-thumb">
+              <div class="photo-inner-content">
+                <span class="frame-num">SNAP #03</span>
+                <span class="frame-camera">🍰</span>
+                <span class="photo-hint">Click to Add Photo</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Snapshot 3">
+            </div>
+            <figcaption class="polaroid-caption-sm">Sweet treats & celebration 🎂</figcaption>
+          </figure>
+
+          <!-- Photo Item D -->
+          <figure class="scrapbook-polaroid tilt-left stagger-polaroid" style="--stagger-index: 4;" data-photo-id="gallery-4">
+            <div class="tape-corner" aria-hidden="true"></div>
+            <div class="photo-placeholder-box gallery-thumb">
+              <div class="photo-inner-content">
+                <span class="frame-num">SNAP #04</span>
+                <span class="frame-camera">✨</span>
+                <span class="photo-hint">Click to Add Photo</span>
+              </div>
+              <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Snapshot 4">
+            </div>
+            <figcaption class="polaroid-caption-sm">Unfiltered pure happiness 💫</figcaption>
+          </figure>
+        </div>
+      </section>
+
+
+      <!-- ==========================================
+           SECTION 6: CELEBRATION & CLOSING CARD
+           ========================================== -->
+      <section class="scrapbook-card celebration-card reveal-item" id="celebrationSection" style="--idle-tilt: 0deg; --entry-tilt: 2.5deg;">
+        <div class="washi-tape tape-yellow tape-top-center tape-anim" aria-hidden="true"></div>
+
+        <!-- Festive Closing Cake & Interactive Mascot -->
+        <div class="cake-illustration-wrapper">
+          <!-- Interactive Birthday Cake SVG -->
+          <div class="interactive-cake cake-pop-anim" id="interactiveCake" title="Click to blow out the candle!">
+            <svg viewBox="0 0 160 140" width="160" height="140" role="img" aria-label="Birthday cake with glowing candle">
+              <!-- Cake Plate -->
+              <ellipse cx="80" cy="125" rx="60" ry="10" fill="#E4E0D6" stroke="#2B2825" stroke-width="2.5" />
+              <!-- Cake Bottom Tier -->
+              <path d="M 30,95 Q 80,110 130,95 L 130,120 Q 80,135 30,120 Z" fill="#FFF6D6" stroke="#2B2825" stroke-width="2.5" />
+              <!-- Cake Frosting Drips -->
+              <path d="M 30,95 C 38,103 44,97 50,103 C 58,103 64,96 72,104 C 80,97 86,104 94,98 C 102,105 110,97 118,103 C 124,98 128,102 130,95" stroke="#E05A47" stroke-width="3" fill="none" />
+              <!-- Cake Top Tier -->
+              <path d="M 45,65 Q 80,76 115,65 L 115,95 Q 80,106 45,95 Z" fill="#F7F3EA" stroke="#2B2825" stroke-width="2.5" />
+              <!-- Decorative Strawberries -->
+              <circle cx="58" cy="65" r="5" fill="#E05A47" stroke="#2B2825" stroke-width="1.5" />
+              <circle cx="80" cy="68" r="5" fill="#E05A47" stroke="#2B2825" stroke-width="1.5" />
+              <circle cx="102" cy="65" r="5" fill="#E05A47" stroke="#2B2825" stroke-width="1.5" />
+              <!-- Candle -->
+              <rect x="76" y="32" width="8" height="34" rx="2" fill="#8FA8C8" stroke="#2B2825" stroke-width="2" />
+              <line x1="80" y1="32" x2="80" y2="25" stroke="#2B2825" stroke-width="2" />
+              <!-- Candle Flame (Interactive / Animating) -->
+              <g id="candleFlame" class="candle-flame-group">
+                <path d="M 80,10 C 74,18 76,26 80,26 C 84,26 86,18 80,10 Z" fill="#FFA534" />
+                <path d="M 80,14 C 77,19 78,24 80,24 C 82,24 83,19 80,14 Z" fill="#FFF6D6" />
+              </g>
+              <!-- Extinguished Smoke (initially hidden) -->
+              <g id="candleSmoke" class="candle-smoke-group" style="display: none;">
+                <path d="M 80,24 Q 75,18 80,12 T 82,4" stroke="#8FA8C8" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="2 3" />
+              </g>
+            </svg>
+            <div class="flame-instruction" id="flameInstruction">
+              <span class="candle-spark">✨</span> Make a wish & tap to blow candle! <span class="candle-spark">✨</span>
+            </div>
+          </div>
+
+          <!-- Bobi Celebrating Mascot SVG -->
+          <div class="mascot-celebrate-box mascot-hop-anim">
+            <svg viewBox="0 0 100 90" width="100" height="90" role="img" aria-label="Bobi the Capybara waving happily">
+              <!-- Capybara Body -->
+              <ellipse cx="50" cy="62" rx="30" ry="22" fill="#C69363" stroke="#2B2825" stroke-width="2.5" />
+              <ellipse cx="50" cy="67" rx="18" ry="13" fill="#DFB78E" />
+              <!-- Capybara Head -->
+              <rect x="26" y="28" width="38" height="30" rx="14" fill="#C69363" stroke="#2B2825" stroke-width="2.5" />
+              <rect x="20" y="37" width="24" height="20" rx="8" fill="#B58153" stroke="#2B2825" stroke-width="2" />
+              <circle cx="25" cy="45" r="1.5" fill="#2B2825" />
+              <circle cx="31" cy="45" r="1.5" fill="#2B2825" />
+              <!-- Cheerful smile -->
+              <path d="M 26,50 Q 29,54 32,50" stroke="#2B2825" stroke-width="2" fill="none" stroke-linecap="round" />
+              <!-- Eyes (Delighted curves) -->
+              <path d="M 43,39 Q 47,34 50,39" stroke="#2B2825" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <ellipse cx="48" cy="46" rx="4" ry="2.5" fill="#FFA596" />
+              <!-- Waving Arm / Paw -->
+              <g class="waving-paw">
+                <ellipse cx="74" cy="42" rx="7" ry="11" fill="#8C5C34" stroke="#2B2825" stroke-width="2" transform="rotate(30 74 42)" />
+                <ellipse cx="78" cy="35" rx="3" ry="3" fill="#FFA596" />
+              </g>
+              <!-- Tiny Party Hat -->
+              <polygon points="36,29 45,5 54,29" fill="#FFF6D6" stroke="#2B2825" stroke-width="2" />
+              <line x1="39" y1="22" x2="51" y2="22" stroke="#E05A47" stroke-width="2" />
+              <circle cx="45" cy="4" r="3.5" fill="#E05A47" />
+            </svg>
+            <div class="mascot-speech-bubble">
+              “Happy Birthday!”
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing Note -->
+        <div class="closing-message-card">
+          <h3 class="closing-title">May All Your Birthday Wishes Come True!</h3>
+          <p class="closing-paragraph" data-custom="closing-note">
+            "Here's to another 365 days of belly laughs, dreamy mornings, big wins, and cozy evenings. Keep shining brightly, stay curious, and know that you are deeply loved today and always!"
+          </p>
+          <div class="closing-signature-block">
+            <span class="heart-badge">♥</span>
+            <span class="closing-final-words">CELEBRATING YOU TODAY & FOREVER</span>
+            <span class="heart-badge">♥</span>
+          </div>
+        </div>
+
+        <!-- Interactive "Next Memory Page" / Secret Note Envelope Tab -->
+        <div class="extra-memory-section">
+          <button id="toggleEnvelopeBtn" class="envelope-tab-button" aria-expanded="false" aria-controls="secretEnvelopeCard">
+            <span class="envelope-icon">✉️</span>
+            <span class="envelope-text">Open Secret P.S. Note</span>
+            <span class="envelope-arrow">▼</span>
+          </button>
+
+          <div id="secretEnvelopeCard" class="secret-envelope-card" hidden>
+            <div class="secret-letter-inner">
+              <div class="secret-stamp">CONFIDENTIAL ★ FOR YOUR EYES ONLY</div>
+              <h4 class="secret-title">A Little Extra Birthday P.S.</h4>
+              <p class="secret-text">
+                Whenever you ever doubt how incredible you are, come open this little scrapbook page. You have so many people who believe in you, cherish your spirit, and can’t wait to celebrate every milestone with you. Now go treat yourself to the biggest slice of cake! 🎂✨
+              </p>
+              <div class="secret-footer">
+                — P.S. Bobi the Capybara approves this message! 🐾
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrapbook Footer -->
+        <footer class="scrapbook-page-footer">
+          <p>Made with endless warmth, nostalgic paper textures & Capybara hugs.</p>
+          <p class="copy-small">Comic Scrapbook Edition • Ready to personalize anytime</p>
+        </footer>
+      </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         RIGHT FLANKING PHOTO STREAM (Reveals on scroll)
+         ========================================== -->
+    <aside class="side-photos-stream side-right" aria-label="Right Side Scrapbook Memories">
+      <!-- Side Photo R1 (Near Hero / Letter) -->
+      <figure class="side-polaroid side-reveal-right side-pos-1" data-photo-id="side-right-1" style="--side-tilt: 5deg; --parallax-speed: -0.07;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-pink" aria-hidden="true"></div>
+        <div class="side-sticker-badge" aria-hidden="true">🎈</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🤣</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Laugh Attack Photo">
+        </div>
+        <figcaption class="side-caption">Laugh attack moment 🤣</figcaption>
+      </figure>
+
+      <!-- Side Photo R2 (Near Date & Reasons 1-3) -->
+      <figure class="side-polaroid side-reveal-right side-pos-2" data-photo-id="side-right-2" style="--side-tilt: -3.8deg; --parallax-speed: 0.06;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-yellow" aria-hidden="true"></div>
+        <div class="side-pin-badge" aria-hidden="true">📍</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">📚</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Bookstore Photo">
+        </div>
+        <figcaption class="side-caption">Favorite book nook 📚</figcaption>
+      </figure>
+
+      <!-- Side Photo R3 (Near Reasons 6-9) -->
+      <figure class="side-polaroid side-reveal-right side-pos-3" data-photo-id="side-right-3" style="--side-tilt: 4.2deg; --parallax-speed: -0.06;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-blue" aria-hidden="true"></div>
+        <div class="side-sticker-badge" aria-hidden="true">🎸</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🎶</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Concert Photo">
+        </div>
+        <figcaption class="side-caption">Concert under the stars 🎸</figcaption>
+      </figure>
+
+      <!-- Side Photo R4 (Near Celebration & Cake) -->
+      <figure class="side-polaroid side-reveal-right side-pos-4" data-photo-id="side-right-4" style="--side-tilt: -4.8deg; --parallax-speed: 0.08;" title="Click to upload your memory">
+        <div class="side-washi-tape tape-pink" aria-hidden="true"></div>
+        <div class="side-pin-badge" aria-hidden="true">📌</div>
+        <div class="photo-placeholder-box side-thumb">
+          <div class="photo-inner-content">
+            <span class="side-camera-icon">🍕</span>
+            <span class="side-hint">Click to Add</span>
+          </div>
+          <input type="file" accept="image/*" class="hidden-file-input" aria-label="Upload Midnight Pizza Photo">
+        </div>
+        <figcaption class="side-caption">Midnight birthday pizza 🍕</figcaption>
+      </figure>
+    </aside>
+
+  </div><!-- /scrapbook-stage -->
+
+
+  <!-- ==========================================
+       CANVAS CONFETTI LAYER
+       ========================================== -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==========================================
+       CUSTOMIZATION / QUICK HELP MODAL DRAWER
+       ========================================== -->
+  <div id="customizerModal" class="customizer-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">🎨</span>
+          <h3 id="modalTitle">Personalize Your Scrapbook</h3>
+        </div>
+        <button id="closeModalBtn" class="modal-close-btn" aria-label="Close dialog">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <p class="modal-intro">
+          You can customize every text and photo directly! Try entering your details below to see this page update live, or click any photo frame on the page to upload your own picture!
+        </p>
+
+        <form id="quickCustomForm" class="custom-form">
+          <div class="form-group">
+            <label for="inputName">Birthday Person's Name:</label>
+            <input type="text" id="inputName" value="Alex" placeholder="e.g. Alex, Maya, Mom, Sarah">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputMonth">Month:</label>
+              <input type="text" id="inputMonth" value="JULY" placeholder="e.g. JULY">
+            </div>
+            <div class="form-group">
+              <label for="inputDay">Day:</label>
+              <input type="text" id="inputDay" value="19" placeholder="e.g. 19">
+            </div>
+            <div class="form-group">
+              <label for="inputYear">Year:</label>
+              <input type="text" id="inputYear" value="2026" placeholder="e.g. 2026">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputSender">Signed From:</label>
+            <input type="text" id="inputSender" value="Always in your corner, Sam ♡" placeholder="e.g. Love, Sam">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="pill-btn primary">Apply Changes Instantly</button>
+            <button type="button" id="resetCustomBtn" class="pill-btn outline">Reset Defaults</button>
+          </div>
+        </form>
+
+        <div class="modal-tip-box">
+          <strong>💡 Pro Tip:</strong> Click directly on ANY photo box on the page (including the left and right side Polaroids!) to upload an image from your computer!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
