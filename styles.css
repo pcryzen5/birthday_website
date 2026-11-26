@@ -701,7 +701,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .photo-placeholder-box:hover {
@@ -709,8 +709,22 @@ body {
   border-color: var(--accent-blush);
 }
 
+.photo-placeholder-box.has-photo,
+.photo-placeholder-box:has(.photo-img-preview),
+.photo-placeholder-box:has(img) {
+  border-style: solid;
+  border-color: rgba(143, 168, 200, 0.45);
+  background: #111418;
+}
+
+.photo-placeholder-box.has-photo .photo-inner-content,
+.photo-placeholder-box:has(.photo-img-preview) .photo-inner-content,
+.photo-placeholder-box:has(img) .photo-inner-content {
+  display: none !important;
+}
+
 .hero-photo {
-  height: 240px;
+  height: 330px;
   width: 100%;
 }
 
@@ -752,8 +766,14 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   z-index: 3;
+  transition: transform 0.35s ease;
   animation: photoFadeIn 0.35s ease-out;
+}
+
+.photo-placeholder-box:hover .photo-img-preview {
+  transform: scale(1.03);
 }
 
 @keyframes photoFadeIn {
